@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran - Manlova Premium Cakes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="checkout.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .payment-container {
+            max-width: 800px;
+            margin: 120px auto 50px;
+            padding: 0 20px;
+        }
+
+        .payment-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .qris-image {
+            max-width: 250px;
+            margin: 2rem auto;
+            padding: 1rem;
+            background: white;
+            border: 2px solid var(--cream-medium);
+            border-radius: 20px;
+        }
+
+        .bank-details {
+            background: var(--cream-light);
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .bank-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .bank-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .bank-item h4 {
+            color: var(--brown-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .bank-item p {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: 1px;
+        }
+
+        .timer-payment {
+            color: #d63031;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Scanning Animation */
+        .scanning-loader {
+            position: relative;
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #fbfbfb;
+            border-radius: 20px;
+            border: 1px dashed var(--cream-medium);
+            margin-bottom: 1rem;
+        }
+
+        .scanner-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--brown-medium);
+            box-shadow: 0 0 15px var(--brown-medium);
+            animation: scan 2s linear infinite;
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0;
+            }
+
+            100% {
+                top: 120px;
+            }
+        }
+
+        .check-animation {
+            font-size: 4rem;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 1rem;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-premium">
+    <nav class="navbar active">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Manlova</a>
+        </div>
+    </nav>
+
+    <div class="payment-container">
+        <div class="payment-card fade-in">
+            <h2 class="section-title">Selesaikan Pembayaran</h2>
+            <p class="timer-payment">Selesaikan pembayaran dalam <span id="paymentTimer">23:59:59</span></p>
+
+            <div id="paymentInstructions">
+                <!-- Content will be loaded by payment.js based on method -->
+            </div>
+
+            <div class="order-summary-mini"
+                style="border-top: 1px solid var(--cream-medium); padding-top: 2rem; margin-top: 2rem;">
+                <p style="font-size: 1.1rem;">Total yang harus dibayar:</p>
+                <h1 id="paymentTotal" style="color: var(--brown-medium); margin: 0.5rem 0 2rem;">Rp 0</h1>
+            </div>
+
+            <div class="auto-verify-section" style="margin-top: 3rem;">
+                <div class="scanning-loader" id="scanningLoader">
+                    <div class="scanner-line"></div>
+                    <p style="margin-top: 1.5rem; font-weight: 600; color: var(--brown-medium);">Menunggu pembayaran
+                        terdeteksi...</p>
+                </div>
+                <div class="verification-status" id="verificationStatus" style="display: none;">
+                    <div class="check-animation">✅</div>
+                    <p style="font-weight: 700; color: #2D6A4F; font-size: 1.2rem;">Pembayaran Berhasil Diverifikasi!
+                    </p>
+                </div>
+            </div>
+
+            <p style="margin-top: 3rem; font-size: 0.85rem; color: var(--text-light); line-height: 1.6;">
+                Halaman ini akan otomatis diperbarui setelah sistem kami mendeteksi transfer Anda.<br>
+                Jangan menutup halaman ini hingga proses selesai.
+            </p>
+
+            <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--text-light);">
+                Butuh bantuan? <a href="https://wa.me/6287757259614" target="_blank"
+                    style="color: var(--brown-medium); font-weight: 600;">Hubungi via WhatsApp</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="payment.js"></script>
+</body>
+
+</html>

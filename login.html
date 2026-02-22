@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Manlova Premium Cakes</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-card fade-in">
+            <div class="login-header">
+                <div class="logo">
+                    <h1>Manlova</h1>
+                    <p>Premium Cakes & Pastries</p>
+                </div>
+                <h2>Selamat Datang Kembali</h2>
+                <p class="subtitle">Silakan login untuk menikmati koleksi kue premium kami</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginEntryForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="nama@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password" required>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" checked="checked">
+                        <span class="checkmark"></span>
+                        Ingat saya
+                    </label>
+                    <a href="#" class="forgot-link">Lupa password?</a>
+                </div>
+                <button type="submit" class="btn-login-submit">Login ke Manlova</button>
+            </form>
+
+            <!-- Register Form (Hidden by default) -->
+            <form id="registerEntryForm" style="display: none;">
+                <div class="form-group">
+                    <label for="regName">Nama Lengkap</label>
+                    <input type="text" id="regName" placeholder="Nama lengkap Anda" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" placeholder="nama@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" placeholder="Minimal 6 karakter" required>
+                </div>
+                <button type="submit" class="btn-login-submit">Daftar Akun Baru</button>
+            </form>
+
+            <div class="login-footer">
+                <p id="toggleText">Belum punya akun? <a href="#" onclick="toggleAuth(event)">Daftar Baru</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAuth(e) {
+            e.preventDefault();
+            const loginForm = document.getElementById('loginEntryForm');
+            const registerForm = document.getElementById('registerEntryForm');
+            const toggleText = document.getElementById('toggleText');
+            const cardTitle = document.querySelector('.login-header h2');
+            const cardSubtitle = document.querySelector('.subtitle');
+
+            if (loginForm.style.display !== 'none') {
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'block';
+                cardTitle.textContent = 'Daftar Akun Baru';
+                cardSubtitle.textContent = 'Bergabunglah dengan Manlova dan nikmati penawaran spesial';
+                toggleText.innerHTML = 'Sudah punya akun? <a href="#" onclick="toggleAuth(event)">Login di sini</a>';
+            } else {
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+                cardTitle.textContent = 'Selamat Datang Kembali';
+                cardSubtitle.textContent = 'Silakan login untuk menikmati koleksi kue premium kami';
+                toggleText.innerHTML = 'Belum punya akun? <a href="#" onclick="toggleAuth(event)">Daftar Baru</a>';
+            }
+        }
+
+        document.getElementById('loginEntryForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (email && password) {
+                localStorage.setItem('manlova_is_logged_in', 'true');
+                localStorage.setItem('manlova_user_email', email);
+
+                successRedirect();
+            }
+        });
+
+        document.getElementById('registerEntryForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+
+            if (name && email && password) {
+                alert('Pendaftaran berhasil! Silakan login dengan akun baru Anda.');
+                toggleAuth(e);
+            }
+        });
+
+        function successRedirect() {
+            document.querySelector('.login-card').style.opacity = '0';
+            document.querySelector('.login-card').style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 500);
+        }
+    </script>
+</body>
+
+</html>
